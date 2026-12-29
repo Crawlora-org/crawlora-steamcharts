@@ -1,0 +1,804 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.AppResult": {
+      "properties": {
+        "app_id": {
+          "example": 730,
+          "type": "integer"
+        },
+        "current_players": {
+          "description": "CurrentPlayers is the newest hourly sample, taken at SampledAt.",
+          "example": 1319362,
+          "type": "integer"
+        },
+        "image_url": {
+          "example": "https://steamcharts.com/assets/steam-images/730.jpg",
+          "type": "string"
+        },
+        "last_30_days": {
+          "$ref": "#/definitions/steamcharts.Stats"
+        },
+        "months": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.Month"
+          },
+          "type": "array"
+        },
+        "months_count": {
+          "example": 173,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Counter-Strike 2",
+          "type": "string"
+        },
+        "peak_24h": {
+          "example": 1319362,
+          "type": "integer"
+        },
+        "peak_all_time": {
+          "example": 1818368,
+          "type": "integer"
+        },
+        "sampled_at": {
+          "example": "2026-12-26T13:01:24Z",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/730",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.DailyHours": {
+      "properties": {
+        "date": {
+          "example": "2026-12-25",
+          "type": "string"
+        },
+        "hours": {
+          "example": 20320355,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.HistoryPoint": {
+      "properties": {
+        "players": {
+          "example": 1450705,
+          "type": "integer"
+        },
+        "resolution": {
+          "enum": [
+            "month",
+            "day",
+            "hour"
+          ],
+          "example": "month",
+          "type": "string"
+        },
+        "time": {
+          "example": "2026-09-01T00:00:00Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.HistoryResult": {
+      "properties": {
+        "app_id": {
+          "example": 730,
+          "type": "integer"
+        },
+        "count": {
+          "example": 951,
+          "type": "integer"
+        },
+        "from": {
+          "description": "From and To are the times of the first and last point.",
+          "example": "2012-07-01T00:00:00Z",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.HistoryPoint"
+          },
+          "type": "array"
+        },
+        "resolutions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "example": {
+            "day": 60,
+            "hour": 720,
+            "month": 171
+          },
+          "type": "object"
+        },
+        "to": {
+          "example": "2026-12-26T13:01:24Z",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/730/chart-data.json",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.Month": {
+      "properties": {
+        "average_players": {
+          "example": 758821.31,
+          "type": "number"
+        },
+        "gain": {
+          "example": -38502.83,
+          "type": "number"
+        },
+        "gain_percent": {
+          "example": -4.83,
+          "type": "number"
+        },
+        "month": {
+          "example": "2026-11",
+          "type": "string"
+        },
+        "peak_players": {
+          "example": 1300237,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.RecordGame": {
+      "properties": {
+        "app_id": {
+          "example": 578080,
+          "type": "integer"
+        },
+        "last_48_hours": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.Sample"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "PUBG: BATTLEGROUNDS",
+          "type": "string"
+        },
+        "peak_month": {
+          "description": "PeakMonth is the month of the peak; the site gives no exact day.",
+          "example": "2018-01",
+          "type": "string"
+        },
+        "peak_players": {
+          "example": 3236027,
+          "type": "integer"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/578080",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.Sample": {
+      "properties": {
+        "players": {
+          "example": 2025,
+          "type": "integer"
+        },
+        "time": {
+          "example": "2026-12-26T12:07:27Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.SearchGame": {
+      "properties": {
+        "app_id": {
+          "example": 620,
+          "type": "integer"
+        },
+        "average_players_30d": {
+          "example": 1526.44,
+          "type": "number"
+        },
+        "current_players": {
+          "example": 3824,
+          "type": "integer"
+        },
+        "gain_30d": {
+          "example": 204.1,
+          "type": "number"
+        },
+        "gain_30d_percent": {
+          "example": 15.44,
+          "type": "number"
+        },
+        "image_url": {
+          "example": "https://steamcharts.com/assets/steam-images/620.jpg",
+          "type": "string"
+        },
+        "name": {
+          "example": "Portal 2",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/620",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.SearchResult": {
+      "properties": {
+        "count": {
+          "example": 25,
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.SearchGame"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "portal",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/search/?q=portal",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.Stats": {
+      "properties": {
+        "average_players": {
+          "example": 758821.31,
+          "type": "number"
+        },
+        "gain": {
+          "example": -38502.83,
+          "type": "number"
+        },
+        "gain_percent": {
+          "example": -4.83,
+          "type": "number"
+        },
+        "peak_players": {
+          "example": 1300237,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.TopGame": {
+      "properties": {
+        "app_id": {
+          "example": 730,
+          "type": "integer"
+        },
+        "current_players": {
+          "example": 1185489,
+          "type": "integer"
+        },
+        "daily_hours_played": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.DailyHours"
+          },
+          "type": "array"
+        },
+        "hours_played_30d": {
+          "example": 581071766,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Counter-Strike 2",
+          "type": "string"
+        },
+        "peak_players_30d": {
+          "example": 1354113,
+          "type": "integer"
+        },
+        "rank": {
+          "example": 1,
+          "type": "integer"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/730",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.TopResult": {
+      "properties": {
+        "count": {
+          "example": 25,
+          "type": "integer"
+        },
+        "has_next": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.TopGame"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "updated_at": {
+          "example": "2026-12-26T12:59:59Z",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/top/p.1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.TrendingGame": {
+      "properties": {
+        "app_id": {
+          "example": 1017180,
+          "type": "integer"
+        },
+        "change_24h_percent": {
+          "example": 238.6,
+          "type": "number"
+        },
+        "current_players": {
+          "example": 2025,
+          "type": "integer"
+        },
+        "last_48_hours": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.Sample"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "The Long Drive",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/app/1017180",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.TrendingResult": {
+      "properties": {
+        "top_records": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.RecordGame"
+          },
+          "type": "array"
+        },
+        "trending": {
+          "items": {
+            "$ref": "#/definitions/steamcharts.TrendingGame"
+          },
+          "type": "array"
+        },
+        "updated_at": {
+          "example": "2026-12-26T12:59:59Z",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://steamcharts.com/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.appResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steamcharts.AppResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.historyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steamcharts.HistoryResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steamcharts.SearchResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.topResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steamcharts.TopResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steamcharts.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steamcharts.TrendingResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/steamcharts/app/{appid}": {
+      "get": {
+        "description": "Returns one Steam game's concurrent-player figures from SteamCharts: players now, the 24-hour and all-time peaks, the last 30 days, and a table of every month since tracking began (July 2012 at the earliest) with average players, gain, percentage gain and peak. For the raw time series use /steamcharts/app/{appid}/history.",
+        "operationId": "steamcharts-app",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "path",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "730"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steamcharts.appResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Steam game's monthly player stats",
+        "tags": [
+          "steamcharts"
+        ]
+      }
+    },
+    "/steamcharts/app/{appid}/history": {
+      "get": {
+        "description": "Returns one Steam game's whole concurrent-player series from SteamCharts, back to July 2012 for the oldest games: hourly samples for the last 30 days, daily peaks for the 60 days before them, and monthly peaks before that. Each point carries its time, player count and resolution (month, day or hour). For monthly averages and gains use /steamcharts/app/{appid}.",
+        "operationId": "steamcharts-app-history",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "path",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "730"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steamcharts.historyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Steam game's player count history",
+        "tags": [
+          "steamcharts"
+        ]
+      }
+    },
+    "/steamcharts/search": {
+      "get": {
+        "description": "Finds Steam games by name on SteamCharts, highest 30-day average first, and returns each match's app id, current players, 30-day average players, and the gain on the 30 days before as a number and a percentage. The site returns at most 25 matches and has no further pages. Very short or common words such as \"the\" find nothing.",
+        "operationId": "steamcharts-search",
+        "parameters": [
+          {
+            "description": "Game name or part of it",
+            "in": "query",
+            "maxLength": 100,
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "portal"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steamcharts.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Steam games with player trends",
+        "tags": [
+          "steamcharts"
+        ]
+      }
+    },
+    "/steamcharts/top": {
+      "get": {
+        "description": "Returns one page of SteamCharts' ranking of Steam games by current players, 25 a page and more than 13,000 games deep. Each game has its rank, app id, name, current players, 30-day peak, player hours over the last 30 days, and player hours for each of those days.",
+        "operationId": "steamcharts-top",
+        "parameters": [
+          {
+            "default": 1,
+            "description": "Page number, 25 games a page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steamcharts.topResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Steam games by current players",
+        "tags": [
+          "steamcharts"
+        ]
+      }
+    },
+    "/steamcharts/trending": {
+      "get": {
+        "description": "Returns the two lists on SteamCharts' front page: the games whose player count rose most over 24 hours, with the percentage change and current players, and the highest all-time concurrent-player peaks on Steam with the month each was set. Every game also carries its hourly player counts for the last 48 hours.",
+        "operationId": "steamcharts-trending",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steamcharts.trendingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get trending Steam games and peak records",
+        "tags": [
+          "steamcharts"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "steamcharts"
+    }
+  ]
+}

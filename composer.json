@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/steamcharts",
+  "description": "PHP client for Crawlora's hosted SteamCharts API. Access game search, player counts and history, rankings, and trending games.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "steamcharts",
+    "steamcharts-api",
+    "steamcharts-scraper",
+    "steamcharts-data",
+    "steamcharts-game-search",
+    "steamcharts-player-counts-history",
+    "steamcharts-rankings",
+    "steamcharts-trending-games"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Steamcharts\\": "php/src/Crawlora/Steamcharts/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Steamcharts\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=steamcharts-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-steamcharts",
+    "docs": "https://github.com/Crawlora-org/crawlora-steamcharts/blob/main/php/README.md"
+  }
+}

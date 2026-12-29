@@ -1,0 +1,155 @@
+{
+  "platform": "steamcharts",
+  "operationCount": 5,
+  "operationIds": [
+    "steamcharts-app",
+    "steamcharts-app-history",
+    "steamcharts-search",
+    "steamcharts-top",
+    "steamcharts-trending"
+  ],
+  "methods": {
+    "app": "steamcharts-app",
+    "app_history": "steamcharts-app-history",
+    "search": "steamcharts-search",
+    "top": "steamcharts-top",
+    "trending": "steamcharts-trending"
+  },
+  "operations": {
+    "steamcharts-app": {
+      "id": "steamcharts-app",
+      "method": "GET",
+      "path": "/steamcharts/app/{appid}",
+      "pathParams": [
+        "appid"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "path",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "730"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steamcharts-app-history": {
+      "id": "steamcharts-app-history",
+      "method": "GET",
+      "path": "/steamcharts/app/{appid}/history",
+      "pathParams": [
+        "appid"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "path",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "730"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steamcharts-search": {
+      "id": "steamcharts-search",
+      "method": "GET",
+      "path": "/steamcharts/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game name or part of it",
+          "in": "query",
+          "maxLength": 100,
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "portal"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steamcharts-top": {
+      "id": "steamcharts-top",
+      "method": "GET",
+      "path": "/steamcharts/top",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 1,
+          "description": "Page number, 25 games a page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steamcharts-trending": {
+      "id": "steamcharts-trending",
+      "method": "GET",
+      "path": "/steamcharts/trending",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
